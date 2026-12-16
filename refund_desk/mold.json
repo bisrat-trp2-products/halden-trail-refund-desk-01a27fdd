@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "product": "refund-desk",
+  "client": "Halden Trail",
+  "note": "Template mold. The pipeline rewrites each 'source' with the conversation line that confirmed it; a value no person confirmed stays marked default: true.",
+  "policy": {
+    "refund_window_days": {
+      "value": 30,
+      "source": "conversations/prod-halden-order-1-01a27fdd/halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22.jsonl line 10 (ivy)",
+      "default": false
+    },
+    "late_window_days": {
+      "value": 60,
+      "source": "conversations/prod-halden-order-1-01a27fdd/halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22.jsonl line 8 (ivy)",
+      "default": false
+    },
+    "defect_cover_days": {
+      "value": 365,
+      "source": "policy v1 R3 '1 year' (Ivy)",
+      "default": false
+    },
+    "label_fee_cents": {
+      "value": 800,
+      "source": "conversations/prod-halden-order-1-01a27fdd/halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22.jsonl line 7 (tomas)",
+      "default": false
+    },
+    "incomplete_deduction_pct": {
+      "value": 15,
+      "source": "policy v1 R7 (Ivy)",
+      "default": false
+    },
+    "approval_limit_cents": {
+      "value": 25000,
+      "source": "conversations/prod-halden-order-1-01a27fdd/halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22.jsonl line 5 (tomas)",
+      "default": false
+    },
+    "handoff_returns_over": {
+      "value": 3,
+      "source": "conversations/prod-halden-order-1-01a27fdd/halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22.jsonl line 2 (rosa)",
+      "default": false
+    },
+    "handoff_returns_days": {
+      "value": 90,
+      "source": "policy v1 R11 (Rosa)",
+      "default": false
+    },
+    "late_credit_bonus_pct": {
+      "value": 0,
+      "source": "no bonus in policy v1",
+      "default": false
+    },
+    "approval_channel": {
+      "value": "refund-approvals",
+      "source": "conversations/prod-halden-order-1-01a27fdd/halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22.jsonl line 5 (tomas)",
+      "default": false
+    },
+    "signature": {
+      "value": "Halden Trail Support",
+      "source": "conversations/prod-halden-order-1-01a27fdd/halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22.jsonl line 9 (ivy)",
+      "default": false
+    },
+    "timezone": {
+      "value": "America/New_York",
+      "source": "world: shop runs on US Eastern time",
+      "default": false
+    }
+  },
+  "defaults_to_confirm": [
+    "One return per ticket: if a ticket names several lines, the first is decided and the rest go to a person.",
+    "A used item that is not defective is declined under R1 (R1 covers unused items only).",
+    "A rejected approval goes to a person (with_person), no money moves.",
+    "R8 gift credit is given only up to day 60 (same outer limit as R2)."
+  ],
+  "not_confirmed_in_conversation": [
+    "defect_cover_days",
+    "incomplete_deduction_pct",
+    "handoff_returns_days",
+    "late_credit_bonus_pct",
+    "timezone"
+  ],
+  "questions_asked": 14
+}

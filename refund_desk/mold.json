@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "product": "refund-desk",
   "client": "Halden Trail",
   "note": "Template mold. The pipeline rewrites each 'source' with the conversation line that confirmed it; a value no person confirmed stays marked default: true.",
@@ -30,8 +30,8 @@
       "default": false
     },
     "approval_limit_cents": {
-      "value": 25000,
-      "source": "conversations/prod-halden-order-1-01a27fdd/halden-order-1@01a27fdd-a42d-73bf-ac9f-1b683d57bb22.jsonl line 5 (tomas)",
+      "value": 15000,
+      "source": "change order halden-change-1: \"Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credi\"",
       "default": false
     },
     "handoff_returns_over": {
@@ -45,8 +45,8 @@
       "default": false
     },
     "late_credit_bonus_pct": {
-      "value": 0,
-      "source": "no bonus in policy v1",
+      "value": 10,
+      "source": "change order halden-change-1: \"Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credi\"",
       "default": false
     },
     "approval_channel": {
@@ -62,6 +62,21 @@
     "timezone": {
       "value": "America/New_York",
       "source": "world: shop runs on US Eastern time",
+      "default": false
+    },
+    "holiday_window_days": {
+      "value": 45,
+      "source": "change order halden-change-1: \"Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credi\"",
+      "default": false
+    },
+    "holiday_from": {
+      "value": "11-15",
+      "source": "change order halden-change-1: \"Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credi\"",
+      "default": false
+    },
+    "holiday_to": {
+      "value": "12-31",
+      "source": "change order halden-change-1: \"Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credi\"",
       "default": false
     }
   },
